@@ -1,7 +1,13 @@
 {
   "title": "My Gallery",
   "description": "My gallery with fantastic photos.",
-  "headerImage": "../example/japan/ai-generated-nature-177.webp",
+  "headerImage": "ai-generated-nature-177.webp",
+  "mediaBaseUrl": "../example/japan",
+  "thumbsBaseUrl": "../example/japan/gallery/thumbnails",
+  "homeLink": {
+    "url": "https://simple.photo",
+    "label": "← Home"
+  },
   "metadata": {
     "ogUrl": ""
   },
@@ -10,77 +16,36 @@
       "images": [
         {
           "type": "image",
-          "path": "../example/japan/ai-generated-nature-177.webp",
+          "filename": "ai-generated-nature-177.webp",
           "width": 1024,
           "height": 1024,
           "thumbnail": {
-            "path": "../example/japan/gallery/thumbnails/ai-generated-nature-177.jpg",
+            "path": "ai-generated-nature-177.jpg",
+            "pathRetina": "ai-generated-nature-177.jpg",
             "width": 200,
             "height": 200
           }
         },
         {
           "type": "image",
-          "path": "../example/japan/ai-generated-nature-179.webp",
+          "filename": "ai-generated-nature-179.webp",
           "width": 1024,
           "height": 1024,
           "thumbnail": {
-            "path": "../example/japan/gallery/thumbnails/ai-generated-nature-179.jpg",
+            "path": "ai-generated-nature-179.jpg",
+            "pathRetina": "ai-generated-nature-179.jpg",
             "width": 200,
             "height": 200
           }
         },
         {
           "type": "image",
-          "path": "../example/japan/ai-generated-nature-185.webp",
+          "filename": "ai-generated-nature-185.webp",
           "width": 1024,
           "height": 1024,
           "thumbnail": {
-            "path": "../example/japan/gallery/thumbnails/ai-generated-nature-185.jpg",
-            "width": 200,
-            "height": 200
-          }
-        },
-        {
-          "type": "image",
-          "path": "../example/japan/ai-generated-nature-192.webp",
-          "width": 1024,
-          "height": 1024,
-          "thumbnail": {
-            "path": "../example/japan/gallery/thumbnails/ai-generated-nature-192.jpg",
-            "width": 200,
-            "height": 200
-          }
-        },
-        {
-          "type": "image",
-          "path": "../example/japan/ai-generated-nature-195.webp",
-          "width": 1024,
-          "height": 1024,
-          "thumbnail": {
-            "path": "../example/japan/gallery/thumbnails/ai-generated-nature-195.jpg",
-            "width": 200,
-            "height": 200
-          }
-        },
-        {
-          "type": "image",
-          "path": "../example/japan/ai-generated-nature-196.webp",
-          "width": 1024,
-          "height": 1024,
-          "thumbnail": {
-            "path": "../example/japan/gallery/thumbnails/ai-generated-nature-196.jpg",
-            "width": 200,
-            "height": 200
-          }
-        },
-        {
-          "type": "image",
-          "path": "../example/japan/ai-generated-nature-199.webp",
-          "width": 1024,
-          "height": 1024,
-          "thumbnail": {
-            "path": "../example/japan/gallery/thumbnails/ai-generated-nature-199.jpg",
+            "path": "ai-generated-nature-185.jpg",
+            "pathRetina": "ai-generated-nature-185.jpg",
             "width": 200,
             "height": 200
           }

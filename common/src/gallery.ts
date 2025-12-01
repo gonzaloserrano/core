@@ -54,6 +54,12 @@ export const SubGallerySchema = z.object({
   path: z.string(),
 });
 
+/** Zod schema for home link configuration */
+export const HomeLinkSchema = z.object({
+  url: z.string(),
+  label: z.string().optional(),
+});
+
 /** Zod schema for complete gallery data including metadata, sections, and sub-galleries */
 export const GalleryMetadataSchema = z.object({
   image: z.string().optional(),
@@ -85,6 +91,7 @@ export const GalleryDataSchema = z.object({
   thumbsBaseUrl: z.string().optional(),
   analyticsScript: z.string().optional(),
   ctaBanner: z.boolean().optional(),
+  homeLink: HomeLinkSchema.optional(),
   sections: z.array(GallerySectionSchema),
   subGalleries: z.object({ title: z.string(), galleries: z.array(SubGallerySchema) }),
 });
@@ -114,6 +121,9 @@ export type GallerySection = z.infer<typeof GallerySectionSchema>;
 
 /** TypeScript type for sub-gallery metadata */
 export type SubGallery = z.infer<typeof SubGallerySchema>;
+
+/** TypeScript type for home link configuration */
+export type HomeLink = z.infer<typeof HomeLinkSchema>;
 
 /** TypeScript type for gallery metadata */
 export type GalleryMetadata = z.infer<typeof GalleryMetadataSchema>;

@@ -6,6 +6,8 @@ import { getPhotoPath } from '../../utils';
 import HeroScrollToGalleryBtn from '@/features/themes/base-theme/components/hero/HeroScrollToGalleryBtn.astro';
 import { renderMarkdown } from '@/lib/markdown';
 
+import type { HomeLink } from '@simple-photo-gallery/common/src/gallery';
+
 interface Props {
   title: string;
   description?: string;
@@ -13,9 +15,12 @@ interface Props {
   headerImage?: string;
   headerImageBlurHash?: string;
   mediaBaseUrl?: string;
+  homeLink?: HomeLink;
 }
 
-const { title, description, thumbsBaseUrl, headerImage, headerImageBlurHash, mediaBaseUrl } = Astro.props;
+const { title, description, thumbsBaseUrl, headerImage, headerImageBlurHash, mediaBaseUrl, homeLink } = Astro.props;
+
+const homeLinkLabel = homeLink?.label || '← Home';
 
 // Parse description as Markdown if it exists
 const parsedDescription: string = description ? await renderMarkdown(description) : '';
@@ -158,6 +163,9 @@ const headerPhotoPath = getPhotoPath(headerImage || '', mediaBaseUrl);
   </div>
   <div class="hero__overlay"></div>
   <div class="hero__content">
+    {homeLink && (
+      <a href={homeLink.url} class="hero__home-link">{homeLinkLabel}</a>
+    )}
     <h1 class="hero__title">{title}</h1>
     {parsedDescription && <div class="hero__description markdown-content" set:html={parsedDescription} />}
     <HeroScrollToGalleryBtn />
@@ -243,5 +251,29 @@ const headerPhotoPath = getPhotoPath(headerImage || '', mediaBaseUrl);
     opacity: 0.9;
     line-height: 1.5;
     color: white;
+  }
+
+  .hero__home-link {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 400;
+    opacity: 0.9;
+    transition: opacity 0.2s ease;
+    text-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+  }
+
+  .hero__home-link:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+
+  .hero__home-link:focus {
+    outline: 2px solid white;
+    outline-offset: 4px;
+    border-radius: 2px;
   }
 </style>
